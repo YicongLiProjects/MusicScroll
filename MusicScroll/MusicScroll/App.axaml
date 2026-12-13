@@ -9,7 +9,13 @@
         <local:ViewLocator />
     </Application.DataTemplates>
 
+    <Application.Resources>
+        <FontFamily x:Key="ArchivoBlack">avares://MusicScroll/Assets/Fonts#Archivo Black</FontFamily>
+        <FontFamily x:Key="Oswald">avares://MusicScroll/Assets/Fonts#Oswald</FontFamily>
+    </Application.Resources>
+
     <Application.Styles>
         <FluentTheme />
     </Application.Styles>
+
 </Application>

@@ -2,7 +2,7 @@
 
 namespace MusicScroll.ViewModels;
 
-public partial class RecommendationsViewModel : ViewModelBase
+public class RecommendationsViewModel : ViewModelBase
 {
 
 }
