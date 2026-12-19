@@ -12,57 +12,83 @@
              to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
         <vm:MainViewModel />
     </Design.DataContext>
-    <ContentPage Header="Recommendations">
-        <Grid ColumnDefinitions="*" RowDefinitions="Auto, Auto, Auto" VerticalAlignment="Center">
-            <Image Source="avares://MusicScroll/Assets/music_cover_test_pic.png" Width="300" Height="300" Margin="0,30,0,0" Grid.Row="0"/>
-            <Label Grid.Row="1" HorizontalAlignment="Center" FontSize="40" FontFamily="{StaticResource ArchivoBlack}">Title - Author</Label>
-            <StackPanel Grid.Row="2">
-                <Slider Value="0" Minimum="0" Maximum="100" Padding="50,0,50,0"></Slider>
-                <Grid ColumnDefinitions="*, Auto, *">
-                    <Label Grid.Column="0" Padding="50,0,0,0" MinWidth="100" FontFamily="{StaticResource Oswald}">Time / Song length</Label>
-                    <Button Width="64" Height="64" CornerRadius="50" Background="Transparent" Grid.Column="1">
-                        <Image Source="avares://MusicScroll/Assets/play.png" HorizontalAlignment="Center" VerticalAlignment="Center"></Image>
-                    </Button>
-                    <Grid Grid.Column="2" RowDefinitions="*" ColumnDefinitions="Auto, *" Margin="30,0,0,0">
-                        <Image Source="avares://MusicScroll/Assets/audio.png" Width="16" Height="16" Grid.Column="0"></Image>
-                        <Slider Value="0" Minimum="0" Maximum="100" Padding="10,0,50,0" VerticalAlignment="Center" Grid.Column="1"></Slider>
-                    </Grid>
+    <ContentPage Header="Home">
+        <Grid RowDefinitions="*,Auto,Auto,Auto" Margin="16" MaxWidth="700">
+            <Image Grid.Row="0" Margin="0,16"
+                   MaxWidth="400" MaxHeight="400"
+                   Stretch="Uniform"
+                   Source="avares://MusicScroll/Assets/music_cover_test_pic.png"/>
+
+            <TextBlock Grid.Row="1" Text="Title - Author"
+                       FontSize="28" HorizontalAlignment="Center"
+                       TextAlignment="Center" TextWrapping="Wrap"
+                       FontFamily="{StaticResource ArchivoBlack}"/>
+
+            <Slider Grid.Row="2" Minimum="0" Maximum="100" Value="0" Margin="0,12,0,0"/>
+
+            <Grid Grid.Row="3" ColumnDefinitions="*,Auto,*">
+                <TextBlock Grid.Column="0" Text="0:00 / 0:00" VerticalAlignment="Center"
+                           TextTrimming="CharacterEllipsis"
+                           FontFamily="{StaticResource Oswald}"/>
+                <Button Grid.Column="1" Width="64" Height="64" CornerRadius="32"
+                        Background="Transparent">
+                    <Image Source="avares://MusicScroll/Assets/play.png"/>
+                </Button>
+                <Grid Grid.Column="2" ColumnDefinitions="Auto,*" Margin="12,0,0,0">
+                    <Image Width="16" Height="16" VerticalAlignment="Center"
+                           Source="avares://MusicScroll/Assets/audio.png"/>
+                    <Slider Grid.Column="1" Minimum="0" Maximum="100" Value="0"
+                            VerticalAlignment="Center" Margin="10,0,0,0"/>
                 </Grid>
-            </StackPanel>
+            </Grid>
         </Grid>
     </ContentPage>
+
     <ContentPage Header="Library">
-        <Grid ColumnDefinitions="Auto, Auto" RowDefinitions="Auto, Auto" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <StackPanel Grid.Column="0" Grid.RowSpan="2">
-                <Label Grid.Row="0" FontSize="40" HorizontalAlignment="Center" FontFamily="{StaticResource ArchivoBlack}">All titles</Label>
-                <ListBox Grid.Row="1" MinWidth="300" MinHeight="400" Padding="30,0,30,0"></ListBox>
-            </StackPanel>
-            <StackPanel Grid.Column="1" Grid.RowSpan="2" VerticalAlignment="Bottom">
-                <Button Grid.Column="1" Grid.Row="0" Margin="30,0,0,0" FontSize="20" FontFamily="{StaticResource Oswald}">
-                    Add new song
-                </Button>
-                <Button Grid.Column="1" Grid.Row="1" Margin="30,0,0,0" FontSize="20" IsEnabled="False" FontFamily="{StaticResource Oswald}">
-                    Remove song
-                </Button>
-            </StackPanel>
+        <Grid RowDefinitions="Auto,*,Auto" Margin="16" MaxWidth="700">
+            <TextBlock Text="All titles" FontSize="32" HorizontalAlignment="Center"
+                       FontFamily="{StaticResource ArchivoBlack}"/>
+            <ListBox Grid.Row="1" Margin="0,12"/>
+            <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Content="Add new song" HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center" FontSize="18"
+                        FontFamily="{StaticResource Oswald}"/>
+                <Button Grid.Column="1" Content="Remove song" IsEnabled="False"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                        FontSize="18" FontFamily="{StaticResource Oswald}"/>
+            </Grid>
         </Grid>
     </ContentPage>
+
     <ContentPage Header="Preferences">
-        <StackPanel>
-            <Label FontSize="50" FontFamily="{StaticResource ArchivoBlack}">Keywords</Label>
-            <TextBox FontSize="20"></TextBox>
-            <Label FontSize="50" FontFamily="{StaticResource ArchivoBlack}">Genres</Label>
-            <TextBox FontSize="20"></TextBox>
-            <Label FontSize="30" FontFamily="{StaticResource Oswald}">Note: please separate each keyword or genre by a comma</Label>
-        </StackPanel>
+        <ScrollViewer>
+            <StackPanel Margin="16" Spacing="8" MaxWidth="700">
+                <TextBlock Text="Keywords" FontSize="32" FontFamily="{StaticResource ArchivoBlack}"/>
+                <TextBox FontSize="18"/>
+                <TextBlock Text="Genres" FontSize="32" Margin="0,12,0,0"
+                           FontFamily="{StaticResource ArchivoBlack}"/>
+                <TextBox FontSize="18"/>
+                <TextBlock Text="Note: please separate each keyword or genre by a comma"
+                           FontSize="18" TextWrapping="Wrap" Opacity="0.7"
+                           FontFamily="{StaticResource Oswald}"/>
+            </StackPanel>
+        </ScrollViewer>
     </ContentPage>
-    <ContentPage Header="Download new songs">
-        <StackPanel>
-            <Label FontSize="40" FontFamily="{StaticResource ArchivoBlack}">Royalty free songs download links</Label>
-            <HyperlinkButton NavigateUri="https://ncs.io/free-music" Content="NoCopyrightSounds" FontSize="25" FontFamily="{StaticResource Oswald}"></HyperlinkButton>
-            <HyperlinkButton NavigateUri="https://pixabay.com/music/" Content="Pixabay" FontSize="25" FontFamily="{StaticResource Oswald}"></HyperlinkButton>
-            <HyperlinkButton NavigateUri="https://incompetech.com/music/royalty-free/////music.html" Content="Kevin MacLeod" FontSize="25" FontFamily="{StaticResource Oswald}"></HyperlinkButton>
-            <Label FontSize="25" FontFamily="{StaticResource Oswald}">More links incoming!</Label>
-        </StackPanel>
+
+    <ContentPage Header="Download">
+        <ScrollViewer>
+            <StackPanel Margin="16" Spacing="8" MaxWidth="700">
+                <TextBlock Text="Royalty free songs download links" FontSize="28"
+                           TextWrapping="Wrap" FontFamily="{StaticResource ArchivoBlack}"/>
+                <HyperlinkButton NavigateUri="https://ncs.io/free-music" Content="NoCopyrightSounds"
+                                 FontSize="20" FontFamily="{StaticResource Oswald}"/>
+                <HyperlinkButton NavigateUri="https://pixabay.com/music/" Content="Pixabay"
+                                 FontSize="20" FontFamily="{StaticResource Oswald}"/>
+                <HyperlinkButton NavigateUri="https://incompetech.com/music/royalty-free/////music.html"
+                                 Content="Kevin MacLeod" FontSize="20" FontFamily="{StaticResource Oswald}"/>
+                <TextBlock Text="More links incoming!" FontSize="20"
+                           FontFamily="{StaticResource Oswald}"/>
+            </StackPanel>
+        </ScrollViewer>
     </ContentPage>
 </TabbedPage>
